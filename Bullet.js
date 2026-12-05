@@ -1,18 +1,24 @@
-class Bullet{
-    #xBullet;
-    #yBullet;
-    constructor(x,y){
-        this.#xBullet = x;
-        this.#yBullet = y;
+class Bullet extends Entidade{
+    #sentido;
+    constructor(x,y,tam,sentido){
+        super(x,y,tam);
+        this.#sentido = sentido;
     }
+
     show(){
         fill("orange");
-        circle(this.#xBullet,this.#yBullet,5);
+        stroke("yellow");
+        circle(this.getX(),this.getY(),this.tamanho);
     }
     automove(speed){
-        this.#xBullet -= speed;
+        this.move(this.#sentido,speed);
     }
-    getX(){
-        return this.#xBullet;
+    hitBox(){
+        return {
+            centro:[this.getX(),this.getY()],
+            borda: (ux,uy) => {
+                return [this.getX() + ux*(this.tamanho-3)/2,this.getY() + uy*(this.tamanho-3)/2]
+            }
+        }
     }
 }
