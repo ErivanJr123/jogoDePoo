@@ -2,7 +2,7 @@ class ShotPlay{
     static animeShot(ammunition){
         ammunition.forEach(shot => {
             shot.show();
-            shot.automove(4);
+            shot.autoMove(4);
         });
     }
     static autoDestroiShot(ammunition){
@@ -12,11 +12,10 @@ class ShotPlay{
     }
     static destroiShot(ammunition,alvo){
         for(let i=ammunition.length-1;i>=0;i--){
-            if(Engine.colide(ammunition[i],alvo)) ammunition.splice(i,1);
+            if(Engine.colide(ammunition[i],alvo)) {
+                ammunition.splice(i,1);
+                alvo.hp --;
+            }
         }
-        /*
-        ammunition.forEach((shot,i)=>{
-            if(Engine.colide(shot,alvo)) ammunition.splice(i,1);
-        })*/
     }
 }

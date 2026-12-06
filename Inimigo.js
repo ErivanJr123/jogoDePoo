@@ -1,8 +1,10 @@
 class Inimigo extends Nave{
-    constructor(x,y,cor){
-        super(x,y,cor);
+    #sentido;
+    constructor(x,y,cor,hp){
+        super(x,y,cor,hp);
+        this.#sentido = ['direita','esquerda','cima','baixo'][Math.floor(Math.random()*4)];
     }
-    automove(x,y){
-        
+    autoMove(speed){
+        this.move(this.#sentido,speed);
     }
 }

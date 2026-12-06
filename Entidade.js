@@ -9,11 +9,11 @@ class Entidade{
     }
     getX(){return this.#x}
     setX(x){
-        if(x>=0 && x<=largura) this.#x = x;
+        this.#x = x;
     }
     getY(){return this.#y}
     setY(y){
-        if(y>=0 && y<=altura)this.#y = y;
+        this.#y = y;
     }
     get tamanho(){
         return this.#tamanho;

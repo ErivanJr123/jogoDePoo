@@ -10,14 +10,15 @@ class Bullet extends Entidade{
         stroke("yellow");
         circle(this.getX(),this.getY(),this.tamanho);
     }
-    automove(speed){
+    autoMove(speed){
         this.move(this.#sentido,speed);
     }
     hitBox(){
         return {
             centro:[this.getX(),this.getY()],
             borda: (ux,uy) => {
-                return [this.getX() + ux*(this.tamanho-3)/2,this.getY() + uy*(this.tamanho-3)/2]
+                return [this.getX() + ux*(this.tamanho-3)/2,
+                        this.getY() + uy*(this.tamanho-3)/2]
             }
         }
     }

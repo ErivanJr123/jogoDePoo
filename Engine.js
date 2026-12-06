@@ -24,7 +24,7 @@ class Engine{
      * 
      * @param {[number,number]} ponto1 - Ponto inicial formato [ x, y ]
      * @param {[number,number]} ponto2 - Ponto final formato [ x, y ]
-     * @returns {[number,number]} - retorna um vetor diretor unitário [ x, y ].
+     * @returns {[number,number]} - retorna um vetor diretor unitário [ ux, uy ].
      */
     static vetorDiretor(ponto1,ponto2){
         const modulo = this.dist(ponto1,ponto2);
