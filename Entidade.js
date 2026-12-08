@@ -19,16 +19,32 @@ class Entidade{
         return this.#tamanho;
     }
     set tamanho(tam){
-        if(tam>=2 && tam<50) this.#tamanho = tam;
+        if(tam>=2 && tam<=50) this.#tamanho = tam;
     }
     /**
-     * @param {"esquerda"|"direita"|"cima"|"baixo"} sentido
-     * @param {number} speed
+     * Permite movimento no sentido e velocidade determinados.
+     * @param {"esquerda"|"direita"|"cima"|"baixo"|[number, number]} sentido Direção cardinal ou vetor diretor unitário `[ux, uy]`.
+     * @param {number} speed Velocidade do deslocamento em pixels por frame.
      */
     move(sentido,speed){
-        if(sentido === 'esquerda' && this.#x>=0) this.#x = this.#x - speed;
-        if(sentido === 'direita'&& this.#x<=largura) this.#x = this.#x + speed;
-        if(sentido === 'cima' && this.#y>=0) this.#y = this.#y - speed;
-        if(sentido === 'baixo' && this.#y<=altura) this.#y = this.#y + speed;
+        if(sentido === 'esquerda') this.#x = this.#x - speed;
+        if(sentido === 'direita') this.#x = this.#x + speed;
+        if(sentido === 'cima') this.#y = this.#y - speed;
+        if(sentido === 'baixo') this.#y = this.#y + speed;
+        return this;
     }
+    manterNaTela(){
+        const min = this.#tamanho / 2;
+        this.#x = Math.max(min, Math.min(this.#x, largura - min));
+        this.#y = Math.max(min, Math.min(this.#y, altura - min));
+        return this;
+    }
+    /**
+     * Retorna a estrutura geométrica da hitbox para detecção de colisão.
+     * @returns {{
+     *   centro: [number, number],
+     *   borda: function(number, number): [number, number]
+     * }} Objeto contendo o centro `[x, y]` e a função `borda(ux, uy)`, que recebe as componentes do vetor diretor unitário e calcula o ponto exato da borda nessa direção.
+     */
+    hitBox(){}
 }

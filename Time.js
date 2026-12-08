@@ -5,28 +5,28 @@ class Time{
         this.#frame=1;
         this.#second=0;
     }
-    setFrame(){
+    addFrame(){
         this.#frame ++;
+        return this;
     }
     getFrame(){
         return this.#frame;
     }
-    set second(f){
-        if(f%60 === 0){
-            this.#second ++;
-        }
+    addSecond(){
+        this.#second += 1/60
+        return this;
     }
     get second(){
         return this.#second;
     }
-    over(){
-        return (this.#second >= 120)?true:false;
+    over(passou){
+        return (this.#second >= passou)?true:false;
     }
     show(){
         fill('gray');
         noStroke();
         textSize(10);
         textAlign(CENTER,TOP);
-        text('Time: '+this.#second,width/2,10);
+        text('Time: '+Math.round(this.#second),largura/2,10);
     }
 }

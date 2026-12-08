@@ -1,11 +1,82 @@
 html, body {
   margin: 0;
   padding: 0;
-  height: 100%;
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #161822 0%, #0b0c10 100%);
+  color: #e6e6e6;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  background-color: #7ca0ab;
+  gap: 14px;
 }
-canvas {
+
+main canvas {
   display: block;
+  border: 2px solid #2b3044;
+  border-radius: 8px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75), 0 0 20px rgba(64, 224, 208, 0.08);
+}
+
+.controles-painel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 10px 18px;
+  background: rgba(24, 27, 38, 0.9);
+  border: 1px solid #2b3044;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  font-size: 13px;
+}
+
+.player-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.player-card.menu {
+  padding: 0 12px;
+  border-left: 1px solid #2b3044;
+  border-right: 1px solid #2b3044;
+  color: #b0b7c3;
+}
+
+.badge {
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.p1 .badge {
+  background: rgba(30, 144, 255, 0.2);
+  color: #63b3ed;
+  border: 1px solid rgba(99, 179, 237, 0.4);
+}
+
+.p2 .badge {
+  background: rgba(255, 99, 71, 0.2);
+  color: #fc8181;
+  border: 1px solid rgba(252, 129, 129, 0.4);
+}
+
+kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f8fafc;
+  background: #232838;
+  border: 1px solid #3f475e;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.4);
 }
